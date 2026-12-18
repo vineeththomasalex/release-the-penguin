@@ -1,0 +1,136 @@
+<!doctype html>
+<!--
+THESIS: The executable is the exhibit. Follow one renderer across two file offsets.
+OWN-WORLD: Windows blue, penguin amber, a coral cut and a mint band of shared code.
+STORY: Inspect actual bytes, find the boundary, cut a copy, and download the independently verified payload.
+FIRST VIEWPORT: The byte map sits beside two playable previews. On mobile the previews and cut lead.
+FORM: Brief-pinned binary workbench, not a marketing hero. Real measurements and labeled evidence lead.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Inspect one x86-64 drawing loop called by Windows and Linux. Cut off the PE header to reveal the ELF view of the same bytes.">
+  <title>Release the Penguin — two systems, one drawing loop</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#explorer">Skip to the byte explorer</a>
+  <header class="masthead">
+    <a class="wordmark" href="./" aria-label="Release the Penguin home">
+      <span class="pixel-mark" aria-hidden="true"></span>
+      <span>Release the Penguin</span>
+    </a>
+    <nav aria-label="Page sections"><a href="#evidence">Native proof</a><a href="#method">Technical notes</a></nav>
+  </header>
+
+  <main>
+    <div class="intro">
+      <div><h1>Two systems. <span>One drawing loop.</span></h1>
+      <p>Cut 512 bytes to release the penguin.</p></div>
+      <div class="size-note"><strong id="total-size">—</strong> <span>x86-64</span>
+        <p id="status" class="status" role="status">Verifying file…</p>
+      </div>
+    </div>
+
+    <section class="workbench" aria-label="Interactive executable exhibit">
+      <aside class="reveal-panel" aria-label="Interactive previews and cut controls">
+        <h2 id="preview-heading">A window, for now.</h2>
+        <div class="previews">
+          <button class="preview-window" id="preview" aria-label="Toggle Windows panes" aria-pressed="false" disabled>
+            <span class="preview-title">Windows <span>PE</span></span>
+            <canvas width="208" height="193" aria-hidden="true"></canvas>
+            <span class="preview-action">Open panes</span>
+          </button>
+          <button class="preview-window" id="preview-linux" aria-label="Toggle Linux flippers" aria-pressed="false" disabled>
+            <span class="preview-title">Linux <span>ELF</span></span>
+            <canvas width="200" height="192" aria-hidden="true"></canvas>
+            <span class="preview-action">Raise flippers</span>
+          </button>
+        </div>
+        <p class="simulation-label">Browser simulations · no native code runs</p>
+        <button id="cut" class="primary-button" disabled><span id="cut-label">Cut at the marker</span><span id="cut-icon" aria-hidden="true">✂</span></button>
+        <p id="cut-detail" role="status">The original stays intact.</p>
+        <div class="downloads">
+          <button id="download-windows" class="secondary-button" disabled aria-label="Download Windows original">Windows EXE <span aria-hidden="true">↓</span></button>
+          <button id="download-linux" class="secondary-button" disabled aria-label="Download Linux ELF">Linux ELF <span aria-hidden="true">↓</span></button>
+        </div>
+        <p class="download-note">Unsigned demos. <a href="https://github.com/vineeththomasalex/release-the-penguin">Review the source</a> first. Never disable security software to run them.</p>
+      </aside>
+      <div class="binary-panel" id="explorer">
+        <div class="panel-heading">
+          <div><h2 id="file-name">release-the-penguin.exe</h2><p id="file-description"></p></div>
+          <span id="format-badge" class="format-badge">PE32+</span>
+        </div>
+        <canvas id="file-map" width="1200" height="48" role="img" aria-label="Proportional map of the file's byte regions"></canvas>
+        <div class="core-track">
+          <button id="show-marker" disabled>Cut marker</button>
+          <button id="show-core" disabled>Shared code</button>
+          <button id="show-art" disabled>Penguin data</button>
+          <span class="address-pair"><code id="pe-core"></code><span aria-hidden="true"> / </span><code id="elf-core"></code></span>
+        </div>
+        <div class="hex-controls">
+          <label for="jump">Jump to</label><select id="jump" disabled><option>Loading regions…</option></select>
+          <details class="key"><summary>Byte key</summary>
+            <div class="legend" aria-label="Byte colors">
+              <span class="legend-header">Headers</span><span class="legend-windows">Windows</span>
+              <span class="legend-shared">Shared code</span><span class="legend-palette">Palette</span>
+              <span class="legend-art">Shared penguin</span><span class="legend-linux">Linux</span>
+              <span class="legend-metadata">Metadata</span><span class="legend-marker">Cut marker</span><span class="legend-padding">Padding</span>
+            </div>
+          </details>
+        </div>
+        <div class="hex-scroll" tabindex="0" role="region" aria-label="Hexadecimal and ASCII bytes; scroll to inspect" id="hex-scroll">
+          <div class="hex-column-head" aria-hidden="true"><span>Offset</span><span class="hex-data"><span>00</span><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span><span>07</span><span>08</span><span>09</span><span>0A</span><span>0B</span><span>0C</span><span>0D</span><span>0E</span><span>0F</span></span><span>ASCII</span></div>
+          <div id="hex-rows"></div>
+        </div>
+        <div class="hex-foot"><span id="core-size"></span><button id="reset" class="text-button" disabled>Back to Windows</button></div>
+      </div>
+    </section>
+
+    <section class="evidence" id="evidence" aria-labelledby="evidence-heading">
+      <div class="evidence-heading"><h2 id="evidence-heading">One byte moves both drawings.</h2>
+        <button id="compare" aria-pressed="false" disabled>Show shifted build</button>
+      </div>
+      <p id="proof-description">Checking native captures…</p>
+      <div class="evidence-pair" hidden>
+        <figure><img id="windows-capture" src="./assets/windows-native.png" width="208" height="193" alt="Penguin peeking between the panes"><figcaption>Windows · closed <strong id="windows-x"></strong></figcaption></figure>
+        <figure><img id="windows-clicked" src="./assets/windows-native-clicked.png" width="208" height="193" alt="Open panes reveal the whole penguin"><figcaption>Windows · open</figcaption></figure>
+        <figure><img id="linux-capture" src="./assets/linux-native.png" width="200" height="192" alt="The same penguin without the panes"><figcaption>Linux · down <strong id="linux-x"></strong></figcaption></figure>
+        <figure><img id="linux-clicked" src="./assets/linux-native-clicked.png" width="200" height="192" alt="Penguin with flippers raised"><figcaption>Linux · up</figcaption></figure>
+      </div>
+      <p id="proof-state" class="evidence-note" role="status"></p>
+    </section>
+    <section class="explanation" id="method" aria-labelledby="method-heading">
+      <h2 id="method-heading">Technical notes</h2>
+      <details><summary>How both systems call the same code</summary>
+        <p>Cutting the PE headers and marker exposes an ELF header, not a translated program. The Windows adapter stays in the file. Linux starts elsewhere, but calls the same drawing loop.</p>
+        <p id="call-proof"></p>
+      </details>
+      <details><summary>Packed artwork and fewer color changes</summary>
+        <p>Each five-byte rectangle stores color and motion together, then position and size. Linux stops after the penguin. Windows keeps drawing four sliding panes. Both reuse the brush for consecutive rectangles of the same color.</p>
+        <p id="packing"></p>
+      </details>
+      <details><summary>How we checked</summary>
+        <p id="proof-offset"></p>
+        <p>Windows x64 and Ubuntu under Xvfb and WSLg were checked for click response, repaint, clean close and memory protections. The revealed penguin matched across both systems. Only the original build is available for download.</p>
+      </details>
+      <details><summary>Cut by hand in a hex editor</summary>
+        <code class="marker-label">===CUT_HERE_TO_RELEASE_THE_PENGUIN===</code>
+        <p>Search a copy for this ASCII marker. Delete everything through the final <code>=</code> and save the remaining bytes as <code>penguin-linux</code>. Check the hash, then run <code>chmod u+x penguin-linux</code> and <code>./penguin-linux</code>.</p>
+      </details>
+      <details><summary>System requirements and protections</summary>
+        <p>Windows x64 uses system Win32/GDI DLLs with ASLR and DEP. Linux x86-64 needs glibc 2.34+ and Xlib with a local, 24-bit X11 or XWayland display. The ELF uses PIE, RELRO and a non-executable stack. Neither program needs writable executable pages.</p>
+      </details>
+      <details class="hash-details"><summary>SHA-256 hashes and offsets</summary>
+        <dl><dt>Original SHA-256</dt><dd id="original-hash">Loading…</dd><dt>Linux SHA-256</dt><dd id="linux-hash">Loading…</dd><dt>Shared code SHA-256</dt><dd id="shared-hash">Loading…</dd><dt>Cut offset</dt><dd id="cut-offset">Loading…</dd></dl>
+        <p>Hashes identify the expected bytes; they are not code signing or a guarantee of safety. This page checks its bundled artifact before enabling downloads.</p>
+      </details>
+    </section>
+  </main>
+  <footer>Release the Penguin</footer>
+</body>
+</html>

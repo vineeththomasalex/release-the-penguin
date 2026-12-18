@@ -1,0 +1,186 @@
+{
+  "schema": 3,
+  "name": "Release the Penguin",
+  "architecture": "x86-64",
+  "marker": "===CUT_HERE_TO_RELEASE_THE_PENGUIN===",
+  "markerOffset": 475,
+  "cutOffset": 512,
+  "originalSize": 4096,
+  "linuxSize": 3584,
+  "budget": 4096,
+  "originalSha256": "d6e23bab54bced419a30da71dd5bf71dacad1e64a1fc2cfcbdd2e05eaefd2b26",
+  "linuxSha256": "3e961f73be027905711dea585bcbd7a8b1f99b59eb6eb07092bced6307d01a0d",
+  "sharedSha256": "d1abdd813a5c04e8a915fa791bf31de3d7b9c3e941ee436de89de1e4c490bdc4",
+  "calls": {
+    "windows_draw_call": 1622,
+    "linux_draw_call": 2639,
+    "windows_toggle_call": 1508,
+    "linux_toggle_call": 2610
+  },
+  "toggleOffset": 2009,
+  "regions": [
+    {
+      "start": 0,
+      "end": 475,
+      "name": "PE headers",
+      "kind": "header"
+    },
+    {
+      "start": 475,
+      "end": 512,
+      "name": "Cut marker",
+      "kind": "marker"
+    },
+    {
+      "start": 512,
+      "end": 996,
+      "name": "ELF headers / interpreter",
+      "kind": "header"
+    },
+    {
+      "start": 996,
+      "end": 1192,
+      "name": "ELF dynamic symbols / relocations",
+      "kind": "metadata"
+    },
+    {
+      "start": 1192,
+      "end": 1840,
+      "name": "Windows adapter / GDI",
+      "kind": "windows"
+    },
+    {
+      "start": 1840,
+      "end": 2013,
+      "name": "Shared renderer + click toggle",
+      "kind": "shared"
+    },
+    {
+      "start": 2013,
+      "end": 2033,
+      "name": "Shared RGB palette",
+      "kind": "palette"
+    },
+    {
+      "start": 2033,
+      "end": 2088,
+      "name": "Shared penguin geometry",
+      "kind": "penguin"
+    },
+    {
+      "start": 2088,
+      "end": 2108,
+      "name": "Windows pane overlay",
+      "kind": "panes"
+    },
+    {
+      "start": 2108,
+      "end": 3034,
+      "name": "Linux adapter / Xlib",
+      "kind": "linux"
+    },
+    {
+      "start": 3034,
+      "end": 3072,
+      "name": "PE file alignment",
+      "kind": "padding"
+    },
+    {
+      "start": 3072,
+      "end": 3848,
+      "name": "Windows imports / unwind / relocations",
+      "kind": "metadata"
+    },
+    {
+      "start": 3848,
+      "end": 3856,
+      "name": "Table alignment",
+      "kind": "padding"
+    },
+    {
+      "start": 3856,
+      "end": 4096,
+      "name": "ELF dynamic table / GOT",
+      "kind": "metadata"
+    }
+  ],
+  "linuxRegions": [
+    {
+      "start": 0,
+      "end": 484,
+      "name": "ELF headers / interpreter",
+      "kind": "header"
+    },
+    {
+      "start": 484,
+      "end": 680,
+      "name": "ELF dynamic symbols / relocations",
+      "kind": "metadata"
+    },
+    {
+      "start": 680,
+      "end": 1328,
+      "name": "Windows adapter / GDI",
+      "kind": "windows"
+    },
+    {
+      "start": 1328,
+      "end": 1501,
+      "name": "Shared renderer + click toggle",
+      "kind": "shared"
+    },
+    {
+      "start": 1501,
+      "end": 1521,
+      "name": "Shared RGB palette",
+      "kind": "palette"
+    },
+    {
+      "start": 1521,
+      "end": 1576,
+      "name": "Shared penguin geometry",
+      "kind": "penguin"
+    },
+    {
+      "start": 1576,
+      "end": 1596,
+      "name": "Windows pane overlay",
+      "kind": "panes"
+    },
+    {
+      "start": 1596,
+      "end": 2522,
+      "name": "Linux adapter / Xlib",
+      "kind": "linux"
+    },
+    {
+      "start": 2522,
+      "end": 2560,
+      "name": "PE file alignment",
+      "kind": "padding"
+    },
+    {
+      "start": 2560,
+      "end": 3336,
+      "name": "Windows imports / unwind / relocations",
+      "kind": "metadata"
+    },
+    {
+      "start": 3336,
+      "end": 3344,
+      "name": "Table alignment",
+      "kind": "padding"
+    },
+    {
+      "start": 3344,
+      "end": 3584,
+      "name": "ELF dynamic table / GOT",
+      "kind": "metadata"
+    }
+  ],
+  "signed": false,
+  "toolchain": {
+    "clang": "clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)",
+    "lld": "LLD 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1) (compatible with GNU linkers)"
+  }
+}

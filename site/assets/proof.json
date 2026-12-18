@@ -1,0 +1,17 @@
+{
+  "originalSha256": "d6e23bab54bced419a30da71dd5bf71dacad1e64a1fc2cfcbdd2e05eaefd2b26",
+  "byteOffset": 1881,
+  "samePenguin": true,
+  "from": 16,
+  "to": 24,
+  "baseline": {
+    "windows": 24,
+    "xvfb": 44,
+    "wslg": 44
+  },
+  "shifted": {
+    "windows": 32,
+    "xvfb": 52,
+    "wslg": 52
+  }
+}
